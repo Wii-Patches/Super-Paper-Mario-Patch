@@ -123,3 +123,12 @@ This project is licensed under the [MIT License](LICENSE).
 ### Modded images
 
 The disc patcher identifies the executable from its patch sites, so mods with the same ID4 are supported even when the last two ID characters change. The original disc ID and filename are preserved. Mods that change required patch sites may be incompatible.
+
+Copyright (c) 2026 quatric
+
+
+---
+
+## Contact
+
+- Discord: https://discord.gg/GDsUqK498S
