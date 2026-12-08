@@ -120,7 +120,7 @@ def run_patch(image_path, log, done, which=('cc', 'gc')):
 
             staged = os.path.join(tmp, 'patched.img')
             log('rebuilding...')
-            cmd = [wit, 'copy', fst, '--dest', staged, fmt, '--overwrite', '-q']
+            cmd = [wit, 'copy', fst, '--dest', staged, fmt, '--align-files', '--overwrite', '-q']
             r = subprocess.run(cmd, capture_output=True, text=True)
             if r.returncode:
                 raise RuntimeError('rebuild failed:\n' + (r.stderr or r.stdout))
