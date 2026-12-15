@@ -23,6 +23,13 @@ except ImportError:
     HAVE_DND = False
 
 
+try:                                                   # anonymous crash reports (README: Crash reports)
+    import crash_report
+    crash_report.install('Super-Paper-Mario-Patch')
+except Exception:                                      # optional: never a reason not to start
+    pass
+
+
 def asset(name):
     if getattr(sys, 'frozen', False):
         return os.path.join(getattr(sys, '_MEIPASS', os.path.dirname(sys.executable)), 'assets', name)

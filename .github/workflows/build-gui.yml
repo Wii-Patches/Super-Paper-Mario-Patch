@@ -47,6 +47,12 @@ jobs:
           sudo apt-get install -y python3-tk 2>/dev/null || true
           python -c "import tkinter; print('tkinter ok')"
 
+      - name: Stamp the build (crash reports carry it) and check the reporter
+        shell: bash
+        run: |
+          echo "BUILD = '${GITHUB_REF_NAME}-${GITHUB_SHA::7}'" > tools/build_info.py
+          python tools/crash_report.py --selftest
+
       - name: Install PyInstaller
         run: pip install pyinstaller tkinterdnd2
 
@@ -77,7 +83,7 @@ jobs:
         shell: bash
         run: |
           curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 --connect-timeout 30 "https://wit.wiimm.de/download/wit-${{ env.WIT_VERSION }}-cygwin64.zip" -o wit.zip
-          unzip -q wit.zip
+          python -m zipfile -e wit.zip .
           mkdir wit_bin
           cp wit-${{ env.WIT_VERSION }}-cygwin64/bin/*.exe wit-${{ env.WIT_VERSION }}-cygwin64/bin/*.dll wit_bin/
           cp wit-${{ env.WIT_VERSION }}-cygwin64/gpl-2.0.txt wit-gpl-2.0.txt
