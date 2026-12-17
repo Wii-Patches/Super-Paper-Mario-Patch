@@ -11,16 +11,17 @@ never touches.  The first 0x20 bytes are skipped: the word at 0x80001800 is over
 by the OS early on.  Each feature gets a fixed window so the patches can be
 combined freely.
 """
+
 CAVE_BASE = 0x80001820
 CAVE_LIMIT = 0x80003000
 
-CC_BASE = 0x80001820          # Classic Controller hook trampolines
+CC_BASE = 0x80001820  # Classic Controller hook trampolines
 CC_END = 0x80002000
-GC_BASE = 0x80002000          # GameCube controller hook trampolines
+GC_BASE = 0x80002000  # GameCube controller hook trampolines
 GC_END = 0x80002A00
-STATE = 0x80005D40            # Padding in Section 0 text
+STATE = 0x80005D40  # Padding in Section 0 text
 
 WINDOWS = {
-    'cc': (CC_BASE, CC_END),
-    'gc': (GC_BASE, GC_END),
+    "cc": (CC_BASE, CC_END),
+    "gc": (GC_BASE, GC_END),
 }
