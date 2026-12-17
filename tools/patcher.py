@@ -1,4 +1,5 @@
 """Apply the selected patches to one main.dol."""
+
 import os
 import sys
 
@@ -8,7 +9,7 @@ from dol import Dol
 from ops import apply_static
 from regions import REGIONS
 
-ORDER = ('cc', 'gc')
+ORDER = ("cc", "gc")
 
 
 def detect_region(dol):
@@ -30,11 +31,11 @@ def status(dol, region):
             continue
         f = features.load(name, region)
         if f.is_applied(dol):
-            out[name] = 'patched'
+            out[name] = "patched"
         elif not f.check_pristine(dol):
-            out[name] = 'clean'
+            out[name] = "clean"
         else:
-            out[name] = 'mismatch'
+            out[name] = "mismatch"
     return out
 
 
@@ -43,8 +44,8 @@ def patch(dol, region, which):
     which = list(which)
 
     # GC requires CC hook to handle synthesized Classic Controller inputs
-    if 'gc' in which and 'cc' not in which:
-        which.append('cc')
+    if "gc" in which and "cc" not in which:
+        which.append("cc")
 
     feats = [features.load(n, region) for n in ORDER if n in which]
     feats = [f for f in feats if not f.is_applied(dol)]
@@ -61,23 +62,24 @@ def patch_file(src, dst, region, which):
     return done
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     import argparse
-    ap = argparse.ArgumentParser(description='Patch a Super Paper Mario main.dol')
-    ap.add_argument('src')
-    ap.add_argument('dst')
-    ap.add_argument('--region', choices=sorted(REGIONS), help='default: detect')
-    ap.add_argument('--cc', action='store_true', help='Classic Controller')
-    ap.add_argument('--gc', action='store_true', help='GameCube controller (port 1)')
+
+    ap = argparse.ArgumentParser(description="Patch a Super Paper Mario main.dol")
+    ap.add_argument("src")
+    ap.add_argument("dst")
+    ap.add_argument("--region", choices=sorted(REGIONS), help="default: detect")
+    ap.add_argument("--cc", action="store_true", help="Classic Controller")
+    ap.add_argument("--gc", action="store_true", help="GameCube controller (port 1)")
     a = ap.parse_args()
 
     d = Dol(a.src)
     reg = a.region or detect_region(d)
     if not reg:
-        sys.exit('could not identify this main.dol; pass --region')
+        sys.exit("could not identify this main.dol; pass --region")
 
     explicit = [n for n in ORDER if getattr(a, n, False)]
-    which = explicit if explicit else ['cc', 'gc']
+    which = explicit if explicit else ["cc", "gc"]
 
     done = patch_file(a.src, a.dst, reg, which)
-    print('Patched %s (%s): %s' % (a.dst, reg, ', '.join(done) or 'nothing new'))
+    print("Patched %s (%s): %s" % (a.dst, reg, ", ".join(done) or "nothing new"))
